@@ -22,9 +22,25 @@ get的数据会以url参数形式体现。
 post的数据会以表单形式体现。
 
 然而还有post传json字符串的场景，只需data换成json即可
-```js
+```javascript
 // post json
 Request('url').json({id:1}).post();
+```
+
+如果post的是表单类型数据（比如上次文件），直接传即可，data会转为 FormData 处理。
+```javascript
+handleDrop: function (files, event) {
+    Request('xxxx/url/xxx').data({
+        file: files[0] // file key 是参数名。问后台要
+    }).post().then(function(){
+        // success
+    });
+}
+```
+
+超时处理，默认是10s，会reject('request timeout')，可以自由配置。
+```
+Request('url').timeout(1000); // 单位毫秒， 传false则代表关闭超时机制
 ```
 
 # 约定
@@ -37,7 +53,7 @@ data: {}, // 任何业务数据数据 {}   []  string  number 等
 msg: 'error' // 业务失败的消息
 }
 ```
-- code等0代表成功。其他代表失败。有些场景code:1代表成功，只需调用code([1])设置。 不过不建议这样处理，最好在data中体现吧。
+- code等0代表成功。其他代表失败。有些场景code:1代表成功，只需调用code(1)设置(多个则 code([1,2,3]))。 不过不建议这样处理，最好在data中体现吧。
 - 成功只关心data，失败只关心msg
 
 
